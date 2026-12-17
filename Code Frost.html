@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Frost</title>
+<meta name="claude:search" content="Interaktives Biologie-Labor für die Oberstufe zum Escape-Game Code Frost. Drei animierte Simulationen zeigen Membrantransport, die Regulation der Phosphofructokinase durch ATP und die kompetitive und allosterische Enzymhemmung. Dazu gestufte Tipps und ein Tresor mit sechsstelligem Code. Rot-weiße Winteroptik mit Wichtel.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f16);--ink:light-dark(#2a1020,#fbeef0);--red:light-dark(#b3262e,#8f1d27);--ice:light-dark(#cdeef6,#173f4c);--pan:light-dark(#fff,#2a1721);--mut:light-dark(#6a4c5a,#cdb2bd);--line:light-dark(#d9c6cd,#573844);--acc:light-dark(#0b7c99,#7fdcf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.08;margin:0 0 12px}h2{font-size:clamp(28px,5vw,42px)}
+h3{margin:0 0 6px;font-size:19px}p{margin:0 0 14px;max-width:66ch}
+.w{max-width:1120px;margin:auto;padding:0 18px}
+button,input,summary{font:inherit}button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:transparent;color:inherit;border-radius:8px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+canvas{display:block;width:100%;border-radius:12px;background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Fira+Sans:wght@400;600&display=swap">
+</head><body>
+<style>
+.hero{background:var(--red);color:#fff;position:relative}.hero .w{padding-top:34px}
+.hero h1{font-size:clamp(38px,8vw,52px)}.hero p{font-size:18px}.hero svg{display:block;width:100%;height:auto;max-height:430px}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:#fff;border:2px solid #fff;border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:600}
+</style>
+<header class="hero"><div class="w"><h1>Code Frost: Rettet Paketwichtel Pelle</h1>
+<p>Pelle liegt schlapp im Schnee, und Frostkobold Klirr hat seine Zellen sabotiert. Hier ist euer Labor: drei Simulationen zu den Stationen im Arbeitsheft und der Tresor für den Code.</p>
+<nav aria-label="Labore"><a href="#membran">Membran</a><a href="#schalter">ATP-Schalter</a><a href="#hemmung">Hemmstoffe</a><a href="#tipps">Tipps</a><a href="#tresor">Tresor</a></nav></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Wichtel Pelle sitzt erschöpft neben einem Schlitten voller Pakete im Schnee">
+<g fill="#fff"><circle cx="90" cy="60" r="5"/><circle cx="240" cy="130" r="4"/><circle cx="380" cy="40" r="6"/><circle cx="520" cy="110" r="4"/><circle cx="640" cy="50" r="5"/><circle cx="800" cy="90" r="6"/><circle cx="930" cy="35" r="4"/><circle cx="1060" cy="120" r="5"/><circle cx="1150" cy="50" r="4"/><circle cx="450" cy="170" r="4"/><circle cx="720" cy="150" r="4"/></g>
+<path d="M0 260Q200 170 470 240T900 210T1200 250V380H0Z" fill="#f3c9cc"/>
+<g transform="translate(930 110)"><path d="M0 60h150v100H0Z" fill="#5d0f1b"/><path d="M-16 66L75-6L166 66Z" fill="#fff"/><path d="M20 86h36v34H20Zm74 0h36v34H94Z" fill="#cdeef6"/><path d="M62 104h26v56H62Z" fill="#2a1020"/></g>
+<g fill="#5d0f1b"><path d="M120 120l46 110H74Z"/><path d="M200 150l36 85h-72Z"/></g><path d="M120 120l17 40q-17-10-34 0ZM200 150l13 30q-13-8-26 0Z" fill="#fff"/>
+<path d="M0 290Q300 230 640 285T1200 270V380H0Z" fill="#fff"/>
+<g transform="translate(600 150)"><path d="M-20 150H270q40 0 40-40" fill="none" stroke="#2a1020" stroke-width="9" stroke-linecap="round"/><path d="M20 120v30M230 120v30" stroke="#2a1020" stroke-width="8"/><path d="M0 100h250v22H0Z" fill="#2a1020"/>
+<path d="M10 40h80v60H10Z" fill="#7fdcf2"/><path d="M96 20h70v80H96Z" fill="#b3262e"/><path d="M172 50h66v50h-66Z" fill="#f3c9cc"/><path d="M40-10h70v46H40Z" fill="#fff" stroke="#2a1020" stroke-width="3"/><path d="M46 40v60M126 20v80M200 50v50M72-10v46" stroke="#2a1020" stroke-width="6"/></g>
+<g transform="translate(400 120) rotate(-9 60 100)"><ellipse cx="30" cy="196" rx="26" ry="12" fill="#2a1020"/><ellipse cx="104" cy="198" rx="26" ry="12" fill="#2a1020"/><path d="M14 110Q66 80 118 110L126 192H6Z" fill="#0b7c99"/><path d="M26 100Q66 88 106 100Q108 160 66 184Q24 160 26 100Z" fill="#fff" stroke="#e2cdd3" stroke-width="2"/><path d="M4 104Q40-20 110-44Q96 20 128 104Q66 78 4 104Z" fill="#2a1020"/><circle cx="112" cy="-44" r="11" fill="#7fdcf2"/><ellipse cx="66" cy="106" rx="15" ry="13" fill="#f0a89a"/><text x="136" y="10" font-size="40" font-family="Bitter,serif" fill="#fff">z</text><text x="164" y="-22" font-size="28" font-family="Bitter,serif" fill="#fff">z</text></g>
+</svg></header>
+<style>
+.lab{padding:52px 0}.ice{background:var(--ice)}.g{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}.lab{padding:36px 0}}
+.hud{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;margin:0 0 14px;font-variant-numeric:tabular-nums}.hud b{font-size:22px}
+.say{min-height:7.6em}.q{border-top:2px solid var(--ink);padding-top:12px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+</style>
+<section class="lab" id="membran"><div class="w"><h2>Membran-Labor</h2><p>Gehört zu Station 1 und 3. Oben ist außen, unten das Zellinnere.</p>
+<div class="row" id="mTabs"></div>
+<div class="g"><canvas id="mC" role="img" aria-label="Teilchen bewegen sich durch eine Biomembran"></canvas>
+<div><div class="hud" id="mH"></div><p class="say" id="mS" aria-live="polite"></p>
+<div class="row"><button id="mA" class="go"></button><button id="mR">Neu starten</button><button id="mP">Pause</button></div>
+<p class="q" id="mQ"></p></div></div></div></section>
+
+<section class="lab ice" id="schalter"><div class="w"><h2>Der ATP-Schalter der Glykolyse</h2><p>Gehört zu Station 4. Die Phosphofructokinase (PFK) setzt Fructose-6-phosphat (F6P) um. ATP ist das Endprodukt des Abbauwegs und zugleich ihr allosterischer Hemmstoff.</p>
+<div class="g"><div><canvas id="pC" role="img" aria-label="Enzym PFK mit allosterischer Bindungsstelle für ATP"></canvas><canvas id="pG" style="margin-top:12px" role="img" aria-label="Zeitverlauf von ATP-Vorrat und PFK-Aktivität"></canvas></div>
+<div><h3>Was macht Pelle gerade?</h3><div class="row" id="pD"></div>
+<h3>Klirrs Sabotage</h3><div class="row"><button id="pB" aria-pressed="false">Allosterisches Zentrum verklebt</button></div>
+<p class="say" id="pS" aria-live="polite"></p><div class="row"><button id="pP">Pause</button></div>
+<p class="q">Testet alle drei Tätigkeiten, erst ohne und dann mit Sabotage. Was fällt aus, wenn der Regelkreis fehlt?</p>
+<p style="color:var(--mut);font-size:15px">Vereinfachtes Modell: In echten Muskelzellen schwankt die ATP-Konzentration nur wenig. AMP steigt bei Belastung viel stärker und aktiviert die PFK zusätzlich.</p></div></div></div></section>
+
+<section class="lab" id="hemmung"><div class="w"><h2>Hemmstoff-Duell</h2><p>Gehört zu Station 6. Verändert die Substratkonzentration und vergleicht die beiden Hemmtypen.</p>
+<div class="row" id="hT"></div>
+<div class="g"><div><canvas id="hC" role="img" aria-label="Enzyme binden Substrat oder Hemmstoff"></canvas><canvas id="hG" style="margin-top:12px" role="img" aria-label="Diagramm: Reaktionsgeschwindigkeit gegen Substratkonzentration"></canvas></div>
+<div><label for="hR"><h3>Substratkonzentration: <span id="hV"></span></h3></label><input type="range" id="hR" min="1" max="30" value="4">
+<p class="say" id="hS" aria-live="polite"></p><div class="row"><button id="hX">Messpunkte löschen</button><button id="hP">Pause</button></div>
+<p class="q">Zieht den Regler bei jedem Hemmtyp langsam von links nach rechts. Wer lässt sich durch viel Substrat austricksen?</p><p style="color:var(--mut);font-size:15px">Modellrechnung, keine Messdaten.</p></div></div></div></section>
+
+<style>details{border-bottom:2px solid var(--ink)}summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}.tg{columns:2;column-gap:40px}.tg>div{break-inside:avoid;margin:0 0 22px}@media(max-width:820px){.tg{columns:1}}</style>
+<section class="lab ice" id="tipps"><div class="w"><h2>Tipps, wenn es hakt</h2><p>Erst denken, dann öffnen. Tipp 2 verrät mehr als Tipp 1.</p><div class="tg" id="tG"></div></div></section>
+
+<style>.saf{background:var(--red);color:#fff;padding:56px 0;position:relative;overflow:hidden}.saf button{border-color:#fff}.saf button.go{background:#fff;color:#8f1d27}
+#code{font:800 clamp(34px,9vw,56px)/1 Bitter,serif;letter-spacing:.22em;width:100%;max-width:430px;padding:14px 10px 14px 20px;border:3px solid #fff;border-radius:12px;background:#5d0f1b;color:#fff}
+.sled{display:none}.open .sled{display:block;position:relative;width:260px;animation:fly 7s ease-in-out infinite alternate}@keyframes fly{from{transform:translate(0,20px) rotate(-3deg)}to{transform:translate(min(60vw,700px),-20px) rotate(-9deg)}}</style>
+<section class="saf" id="tresor"><div class="w"><h2>Der Tresor</h2><p id="tM" aria-live="polite">Jede Station liefert eine Ziffer. Gebt sie in der Reihenfolge der Stationen ein.</p>
+<form class="row" id="tF"><input id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Sechsstelliger Code" placeholder="000000"><button class="go">Tresor öffnen</button></form>
+<svg class="sled" viewBox="-70 -70 420 250" role="img" aria-label="Pelle fliegt mit dem Schlitten davon"><path d="M-20 150H270q40 0 40-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M0 100h250v36H0Z" fill="#2a1020"/><path d="M10 40h80v60H10Z" fill="#7fdcf2"/><path d="M94 60h60v40H94Z" fill="#f3c9cc"/><path d="M48 40v60M124 60v40" stroke="#2a1020" stroke-width="6"/><g transform="translate(150 -20)"><path d="M14 80Q66 60 118 80V124H14Z" fill="#0b7c99"/><path d="M30 60Q66 48 102 60Q104 100 66 118Q28 100 30 60Z" fill="#fff"/><path d="M10 64Q10-10-40-36Q60-50 122 64Q66 40 10 64Z" fill="#2a1020"/><circle cx="-40" cy="-34" r="11" fill="#7fdcf2"/><ellipse cx="68" cy="64" rx="14" ry="12" fill="#f0a89a"/></g></svg></div></section>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,I='#2a1020',R=Math.random,F='"Fira Sans",sans-serif';
+// gemeinsamer Zeichenrahmen
+const labs=[];
+function lab(id,h,draw,btn){const c=$(id),x=c.getContext('2d'),L={c,x,w:0,h,vis:false,on:!calm,draw};
+ const size=()=>{const w=c.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2);L.w=w;c.width=w*d;c.height=h*d;c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);draw(0,L)};
+ const ro=new ResizeObserver(size);ro.observe(c);L.io=new IntersectionObserver(e=>L.vis=e[0].isIntersecting);L.io.observe(c);
+ if(btn){const b=$(btn),t=()=>b.textContent=L.on?'Pause':'Weiter';b.onclick=()=>{L.on=!L.on;t()};t()}
+ labs.push(L);return L}
+let last=0;function tick(t){const dt=Math.min((t-last)/1000,.05);last=t;for(const L of labs)if(L.vis&&L.on&&L.w)L.draw(dt,L);requestAnimationFrame(tick)}
+const txt=(x,s,a,b,z=14,al='center',c=I,w=600)=>{x.fillStyle=c;x.font=w+' '+z+'px '+F;x.textAlign=al;x.textBaseline='middle';x.fillText(s,a,b)};
+const ball=(x,a,b,r,c)=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=c;x.fill()};
+const T={O:{c:'#b3262e',n:'O₂',r:10},G:{c:'#0b7c99',n:'Glucose',r:11},N:{c:'#e08a00',n:'Na⁺',r:10},K:{c:'#7a4fb5',n:'K⁺',r:10}};
+function part(x,t,a,b){const k=T[t];if(t=='G'){x.beginPath();for(let i=0;i<6;i++)x.lineTo(a+k.r*Math.cos(i*Math.PI/3),b+k.r*Math.sin(i*Math.PI/3));x.closePath();x.fillStyle=k.c;x.fill()}else ball(x,a,b,k.r,k.c);txt(x,t=='G'?'G':k.n,a,b+.5,t=='O'?10:t=='G'?12:9,'center','#fff')}
+// ---------- Membran
+const M={
+diff:{n:'Einfache Diffusion',s:{O:[24,4]},act:'Sauerstoff nachliefern',q:'Wann hört der Nettotransport auf, obwohl sich die Teilchen weiter bewegen?',say:m=>m.c.O[0]-m.c.O[1]>3?'O₂ ist klein und unpolar und tritt direkt durch die Lipiddoppelschicht, netto vom Ort hoher zum Ort niedriger Konzentration.':'Die Konzentrationen sind fast gleich. Teilchen wechseln weiter die Seite, aber netto ändert sich nichts mehr: dynamisches Gleichgewicht.'},
+glut:{n:'Carrier (GLUT)',s:{G:[22,4]},pr:{g:.5},act:'Glucose nachliefern',q:'Der Carrier arbeitet ohne ATP. Woher kommt die Triebkraft?',say:m=>m.c.G[0]-m.c.G[1]>3?'Glucose ist polar und braucht einen Carrier. Er ändert seine Konformation und gibt sie auf der anderen Seite frei. Das ist erleichterte Diffusion, also passiv.':'Ausgleich erreicht. Gegen das Gefälle kann dieser Carrier keine Glucose anreichern.'},
+pump:{n:'Na⁺/K⁺-Pumpe',s:{N:[6,20],K:[18,6]},pr:{p:.5},atp:3,act:'3 ATP geben',q:'Zählt mit: Wie viele Na⁺ und K⁺ bewegt die Pumpe pro ATP?',say:m=>m.atp>0||m.busy?'Primär aktiver Transport: Die Spaltung von ATP treibt die Konformationsänderung an. Na⁺ wird nach außen und K⁺ nach innen gepumpt, beide gegen ihr Gefälle.':m.c.N[1]<3?'Innen ist kaum noch Na⁺ übrig. Startet neu, um weiterzupumpen.':'Kein ATP mehr. Die Pumpe steht still.'},
+sglt:{n:'Na⁺/Glucose-Symport',s:{N:[18,6],G:[15,9]},pr:{s:.3,p:.72},atp:99,act:'Pumpe blockieren',q:'Blockiert die Pumpe. Warum stoppt dann auch die Glucose, obwohl der Symporter selbst kein ATP spaltet?',say:m=>m.c.G[0]==0?'Alle Glucose ist aufgenommen, auch gegen ihr eigenes Konzentrationsgefälle. (K⁺ ist hier ausgeblendet.)':m.off?(m.c.N[0]-m.c.N[1]<2?'Das Na⁺-Gefälle ist abgebaut. Ohne dieses Gefälle fehlt die Triebkraft, und die Glucose bleibt im Darm liegen.':'Die Pumpe ist aus. Noch strömt Na⁺ ein und zieht Glucose mit, aber das Gefälle schrumpft.'):'Sekundär aktiver Transport: Na⁺ strömt mit seinem Gefälle ein und nimmt Glucose mit. Die Pumpe hält das Na⁺-Gefälle aufrecht. (K⁺ ist hier ausgeblendet.)'}};
+let m={},mk='diff';
+function mInit(k){mk=k;const d=M[k];m={p:[],c:{},atp:d.atp||0,off:false,t:{},trips:[],fl:{},busy:0};for(const t in d.s){m.c[t]=[...d.s[t]];d.s[t].forEach((n,s)=>{for(let i=0;i<n;i++)m.p.push({t,s,u:R(),v:R(),a:R()*7})})}
+ $('mTabs').innerHTML=Object.entries(M).map(([i,d])=>`<button data-k="${i}" aria-pressed="${i==k}">${d.n}</button>`).join('');$('mA').textContent=d.act;$('mQ').textContent=d.q;hud();if(mL&&mL.w)mDraw(0,mL)}
+function hud(){const d=M[mk];$('mH').innerHTML='<span></span><span>außen</span><span>innen</span>'+Object.entries(m.c).map(([t,[a,b]])=>`<span>${T[t].n}</span><b>${a}</b><b>${b}</b>`).join('')+(mk=='pump'?`<span>ATP</span><b>${m.atp}</b><span></span>`:'');const s=d.say(m);if($('mS').textContent!=s)$('mS').textContent=s}
+const free=(t,s)=>m.p.filter(p=>p.t==t&&p.s==s&&!p.tr);
+function trip(list,px,kind){const ps=[];for(const[t,s,n]of list){const f=free(t,s);if(f.length<n)return false;ps.push(...f.slice(0,n))}m.busy++;const tr={k:0,px,kind,ps};ps.forEach((p,i)=>{p.tr=tr;p.o=i-(ps.length-1)/2;p.fx=null});m.trips.push(tr);return true}
+function every(k,iv,dt,fn){m.t[k]=(m.t[k]??iv*.6)+dt;if(m.t[k]>iv){m.t[k]=0;fn()}}
+function mDraw(dt,L){const{x,w,h}=L,mid=h/2,th=24,d=M[mk];
+ if(dt){
+  if(mk=='diff')every('a',.45,dt,()=>{const f=m.p.filter(p=>!p.tr);const p=f[R()*f.length|0];if(p){m.busy++;const tr={k:0,px:null,kind:'d',ps:[p]};p.tr=tr;p.o=0;p.fx=null;m.trips.push(tr)}});
+  if(mk=='glut')every('a',1.2,dt,()=>{const n=m.c.G,s=R()<n[0]/(n[0]+n[1])?0:1;if(Math.abs(n[0]-n[1])>3?trip([['G',n[0]>n[1]?0:1,1]],.5,'g'):trip([['G',s,1]],.5,'g'));});
+  if(mk=='pump')every('a',2.1,dt,()=>{if(m.atp>0&&m.c.N[1]>=3&&m.c.K[0]>=2&&trip([['N',1,3],['K',0,2]],.5,'p'))m.atp--});
+  if(mk=='sglt'){every('a',1.9,dt,()=>{if(m.c.N[0]-m.c.N[1]>1)trip([['N',0,2],['G',0,1]],.3,'s')});if(!m.off)every('b',2.3,dt,()=>{if(m.c.N[1]>5)trip([['N',1,3]],.72,'p')})}
+ }
+ x.clearRect(0,0,w,h);x.fillStyle='#e4f6fa';x.fillRect(0,0,w,mid);x.fillStyle='#fbe3e4';x.fillRect(0,mid,w,mid);
+ txt(x,mk=='sglt'?'Darminnenraum / Blutseite (vereinfacht)':'außen',12,16,14,'left');txt(x,'Zellinneres',12,h-14,14,'left');
+ const pr=d.pr||{},ps=Object.entries(pr).map(([k,v])=>[k,v*w]);
+ for(let a=7;a<w;a+=14){if(ps.some(p=>Math.abs(p[1]-a)<44))continue;x.strokeStyle='#c98b92';x.lineWidth=2;for(const s of[-1,1]){x.beginPath();x.moveTo(a-3,mid+s*(th-5));x.lineTo(a-3,mid+s*4);x.moveTo(a+3,mid+s*(th-5));x.lineTo(a+3,mid+s*4);x.stroke();ball(x,a,mid+s*th,6,'#b3262e')}}
+ for(const[k,a]of ps){const tr=m.trips.find(t=>t.kind==k),q=tr?Math.min(1,Math.max(0,(tr.k-.35)/.3)):0,dir=tr&&tr.ps[0].s==1?1-q:q,top=34*(1-dir)+6,bot=34*dir+6;
+  x.fillStyle=k=='p'&&m.off?'#9b8a91':I;for(const s of[-1,1]){x.beginPath();x.moveTo(a+s*42,mid-th-9);x.lineTo(a+s*top*.8,mid-th-9);x.lineTo(a+s*7,mid);x.lineTo(a+s*bot*.8,mid+th+9);x.lineTo(a+s*42,mid+th+9);x.closePath();x.fill()}
+  txt(x,k=='g'?'GLUT':k=='s'?'SGLT1':m.off?'Pumpe blockiert':'Na⁺/K⁺-ATPase',a,mid+th+56,13)
+  if(k=='p'&&!m.off&&(m.atp>0||tr)){const z=tr&&tr.k>.3;txt(x,z?'ADP + P':'ATP',a+66,mid+th+20,13,'center',z?'#6a4c5a':'#b3262e')}}
+ for(const p of m.p){if(!p.tr){p.a+=(R()-.5)*dt*9;p.u+=Math.cos(p.a)*dt*.09;p.v+=Math.sin(p.a)*dt*.22;if(p.u<0||p.u>1){p.u=Math.min(1,Math.max(0,p.u));p.a=Math.PI-p.a}if(p.v<0||p.v>1){p.v=Math.min(1,Math.max(0,p.v));p.a=-p.a}}
+  const hh=mid-th-60,X=16+p.u*(w-32),Y=p.s?mid+th+34+p.v*(hh-6):30+p.v*(hh-2);
+  if(!p.tr){p.X=X;p.Y=Y;part(x,p.t,X,Y)}else{const t=p.tr,k=t.k,px=t.px==null?X:t.px*w+(t.kind=='g'?0:p.o*9),sg=p.s?1:-1;let a,b;if(p.fx==null){p.fx=p.X??X;p.fy=p.Y??Y}
+   const e=q=>q*q*(3-2*q);if(k<.35){const q=e(k/.35);a=p.fx+(px-p.fx)*q;b=p.fy+(mid+sg*(th+4)-p.fy)*q}else if(k<.65){a=px;b=mid+sg*(th+4)*(1-2*e((k-.35)/.3))}else{const q=e((k-.65)/.35);a=px+p.o*14*q;b=mid-sg*(th+4+34*q)}
+   p.X=a;p.Y=b;part(x,p.t,a,b)}}
+ for(const t of m.trips){t.k+=dt/1.6;if(t.k>=1){for(const p of t.ps){m.c[p.t][p.s]--;p.s=1-p.s;m.c[p.t][p.s]++;p.u=Math.min(1,Math.max(0,(p.X-16)/(w-32)));p.v=p.s?Math.max(0,Math.min(1,(p.Y-mid-th-34)/(mid-th-66))):Math.min(1,Math.max(0,(p.Y-30)/(mid-th-62)));p.a=p.s?Math.PI/2:-Math.PI/2;p.tr=null}m.busy--}}
+ m.trips=m.trips.filter(t=>t.k<1);hud()}
+let mL=null;mInit('diff');mL=lab('mC',400,mDraw,'mP');
+$('mTabs').onclick=e=>{const k=e.target.dataset.k;if(k)mInit(k)};$('mR').onclick=()=>mInit(mk);
+$('mA').onclick=()=>{if(mk=='pump')m.atp+=3;else if(mk=='sglt'){m.off=!m.off;$('mA').textContent=m.off?'Pumpe einschalten':'Pumpe blockieren'}else{const t=mk=='diff'?'O':'G';if(m.p.length<60)for(let i=0;i<8;i++){m.p.push({t,s:0,u:R(),v:R(),a:R()*7});m.c[t][0]++}}hud()};
+// ---------- PFK
+const D={schlaf:['Schläft',.6],geh:['Trägt Pakete',2],sprint:['Sprintet',4]};let P={a:5.5,d:'geh',sab:false,h:[],t:0,em:0,it:[],bind:0};
+const act=()=>P.sab?.4:1/(1+(P.a/5)**4);
+function pUI(){$('pD').innerHTML=Object.entries(D).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==P.d}">${v[0]}</button>`).join('');$('pB').setAttribute('aria-pressed',P.sab)}
+function pSay(){const s=P.sab?(P.a>9.4?'ATP ist im Überfluss da, trotzdem läuft die PFK weiter. Glucose wird nutzlos verbraucht, weil das Stoppsignal fehlt.':P.a<.8?'ATP ist leer. Die PFK bekommt keine Rückmeldung und arbeitet nicht schneller. Pelle bricht zusammen.':'Das allosterische Zentrum ist verklebt. Die PFK läuft stur mit gleicher Geschwindigkeit, egal wie viel ATP vorhanden ist.'):P.d=='schlaf'?'Wenig Verbrauch, der ATP-Vorrat steigt. ATP besetzt das allosterische Zentrum, das aktive Zentrum verformt sich, und die PFK wird gebremst.':P.d=='geh'?'Verbrauch und Nachschub halten sich die Waage. Der Regelkreis stellt einen stabilen ATP-Wert ein.':'Hoher Verbrauch, ATP sinkt. ATP löst sich vom allosterischen Zentrum, die PFK wird schneller und liefert Nachschub.';if($('pS').textContent!=s)$('pS').textContent=s}
+function tri(x,a,b,s,c,t){x.beginPath();x.moveTo(a,b-s);x.lineTo(a+s,b+s*.8);x.lineTo(a-s,b+s*.8);x.closePath();x.fillStyle=c;x.fill();if(t)txt(x,t,a,b+s*.3,10,'center','#fff')}
+function pDraw(dt,L){const{x,w,h}=L,f=act();if(dt){P.a=Math.min(10,Math.max(0,P.a+(5*f-D[P.d][1])*dt*.55));P.t+=dt;if(P.t>.2){P.t=0;P.h.push([P.a/10,f]);if(P.h.length>150)P.h.shift()}P.em+=dt*(.15+f*1.7);if(P.em>1){P.em=0;P.it.push({k:0})}for(const i of P.it)i.k+=dt*.42;P.it=P.it.filter(i=>i.k<1);const tg=P.sab?0:Math.min(1,Math.max(0,(P.a-2.6)/4));P.bind+=(tg-P.bind)*dt*3}
+ x.clearRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,h);const cx=w/2,cy=150,r=74;
+ // ATP-Wolke
+ const n=Math.round(P.a*1.6);for(let i=0;i<n;i++){const a=w*.5+(((i*.382)%1)-.5)*Math.min(w-40,520),b=26+((i*7)%3)*11+Math.sin(P.em*3+i)*2;if(Math.abs(a-cx)>44)tri(x,a,b,9,'#b3262e')}
+ txt(x,'ATP-Vorrat: '+Math.round(P.a*10)+' %',12,76,14,'left');
+ // Enzym: Pocket unten, schließt sich mit sinkender Aktivität
+ const g=8+f*24;x.beginPath();x.arc(cx,cy,r,.5*Math.PI+g/r,.5*Math.PI-g/r+2*Math.PI);x.lineTo(cx+g*.62,cy+26);x.lineTo(cx-g*.62,cy+26);x.closePath();x.fillStyle=I;x.fill();
+ x.beginPath();x.moveTo(cx-15,cy-r-4);x.lineTo(cx+15,cy-r-4);x.lineTo(cx,cy-r+30);x.closePath();x.fillStyle=P.sab?'#7fdcf2':'#fff';x.fill();
+ if(P.sab)txt(x,'verklebt',cx+52,cy-r+2,13,'left');else{const b=P.bind;x.save();x.translate(cx,cy-r+8-(1-b)*48);x.rotate(Math.PI);tri(x,0,0,13,'#b3262e');x.restore();if(w>480)txt(x,'allosterisches Zentrum',cx+46,cy-r-4,13,'left');else{txt(x,'allosterisches',cx+50,cy-r-4,13,'left');txt(x,'Zentrum',cx+50,cy-r+12,13,'left')}}
+ txt(x,'PFK',cx,cy-10,24,'center','#fff');txt(x,Math.round(f*100)+' % aktiv',cx,cy+12,13,'center','#fff');
+ const y=cy+r+14;x.strokeStyle='#d9c6cd';x.lineWidth=3;x.beginPath();x.moveTo(0,y+18);x.lineTo(w,y+18);x.stroke();
+ for(const i of P.it){const a=i.k*w,s=i.k<.5,up=Math.max(0,1-Math.abs(i.k-.5)/.09)*30*Math.min(1,f*2.2+.2);ball(x,a,y-up,10,s?'#0b7c99':'#e08a00');if(!s){ball(x,a+9,y-up-9,5,'#b3262e')}ball(x,a-8,y-up+6,5,'#b3262e')}
+ txt(x,'F6P',30,y+36,14,'center','#0b7c99');txt(x,'Fructose-1,6-bisphosphat',w-10,y+36,14,'right','#9a5c00');pSay()}
+function pPlot(dt,L){const{x,w,h}=L;x.clearRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,h);const l=44,b=h-24,t=14,W=w-l-110;for(const g of[0,.5,1]){const y=b-(b-t)*g;x.strokeStyle='#e8dade';x.lineWidth=1;x.beginPath();x.moveTo(l,y);x.lineTo(l+W,y);x.stroke();txt(x,g*100+' %',l-6,y,12,'right','#6a4c5a',400)}
+ txt(x,'Zeit (letzte 30 s)',l+W/2,h-9,12,'center','#6a4c5a',400);const ser=[['ATP-Vorrat','#b3262e'],['PFK-Aktivität','#0b7c99']],ys=ser.map((_,i)=>P.h.length?b-(b-t)*P.h.at(-1)[i]:b);
+ ser.forEach(([n,c],i)=>{x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();P.h.forEach((p,j)=>x.lineTo(l+W*j/150,b-(b-t)*p[i]));x.stroke();let y=ys[i];if(Math.abs(ys[0]-ys[1])<16)y+=(ys[i]<=ys[1-i]&&(ys[0]!=ys[1]||i==0))?-8:8;txt(x,n,l+W+6,Math.min(b-4,Math.max(t,y)),13,'left',c)})}
+for(let i=0;i<75;i++)P.h.push([.55,.4]);P.it=[{k:.15},{k:.3},{k:.75}];P.bind=.7;pUI();const pL=lab('pC',285,(dt,L)=>{pDraw(dt,L);if(pg&&pg.w)pPlot(0,pg)},'pP');let pg=null;pg=lab('pG',150,()=>pg&&pPlot(0,pg));
+$('pD').onclick=e=>{if(e.target.dataset.k){P.d=e.target.dataset.k;pUI();pSay()}};$('pB').onclick=()=>{P.sab=!P.sab;pUI();pSay()};
+// ---------- Hemmung
+const H={none:['Ohne Hemmstoff','#2a1020',s=>10*s/(2+s)],comp:['Kompetitiv','#b3262e',s=>10*s/(6+s)],allo:['Allosterisch','#0b7c99',s=>5*s/(2+s)]};let hk='none',hs=4,pts={none:{},comp:{},allo:{}},En=[],hp=0;
+for(let i=0;i<8;i++)En.push({st:0,t:R()*.6,k:0});
+function hUI(){$('hT').innerHTML=Object.entries(H).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==hk}">${v[0]}</button>`).join('');$('hV').textContent=hs+' mmol/l';pts[hk][hs]=1;$('hS').textContent=hk=='none'?'Je mehr Substrat, desto mehr aktive Zentren sind besetzt. Sind alle Enzyme ausgelastet, steigt die Geschwindigkeit kaum noch.':hk=='comp'?(hs>15?'Viel Substrat verdrängt den Hemmstoff vom aktiven Zentrum. Die Geschwindigkeit nähert sich der des ungehemmten Enzyms.':'Der Hemmstoff ähnelt dem Substrat und besetzt das aktive Zentrum. Beide konkurrieren um denselben Platz.'):'Der Hemmstoff sitzt am allosterischen Zentrum und verformt das aktive Zentrum. Mehr Substrat hilft nicht: Die maximale Geschwindigkeit bleibt niedriger.';if(hg&&hg.w)hPlot(0,hg)}
+function sub(x,a,b,c){x.beginPath();x.moveTo(a-11,b);x.lineTo(a+9,b-12);x.lineTo(a+9,b+12);x.closePath();x.fillStyle=c;x.fill()}
+function hDraw(dt,L){const{x,w,h}=L;x.clearRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,h);const cols=w<520?4:4,cw=w/cols;
+ En.forEach((e,i)=>{e.t-=dt;if(e.t<=0&&dt){ // Zustände: 0 frei, 1 Substrat, 2 Hemmstoff aktiv. Zentrum, 3 allosterisch gehemmt
+   if(e.st==1){e.st=0;hp++;e.out=1;e.t=.25+R()*1.6*2/(hs)}else if(e.st>1){e.st=0;e.t=.15}else{const r=R();if(hk=='comp'&&r<4/(6+hs)){e.st=2;e.t=1.3}else if(hk=='allo'&&r<.4){e.st=3;e.t=1.5}else{e.st=1;e.t=.7}}}
+  if(e.out>0)e.out-=dt*1.3;const cx=cw*(i%cols+.46),cy=62+(i/cols|0)*108,r=Math.min(36,cw*.36),ga=e.st==3?.13:.42;
+  x.beginPath();x.moveTo(cx-4,cy);x.arc(cx,cy,r,ga,2*Math.PI-ga);x.closePath();x.fillStyle=e.st>1?'#8c7681':I;x.fill();
+  x.fillStyle='#fff';x.fillRect(cx-r-2,cy-7,12,14);
+  if(e.st==1)sub(x,cx+r*.55,cy,'#0b9a6b');if(e.st==2)sub(x,cx+r*.55,cy,'#b3262e');if(e.st==3){x.fillStyle='#b3262e';x.fillRect(cx-r-4,cy-6,12,12)}
+  if(e.out>0){x.globalAlpha=Math.max(0,e.out);const q=(1-e.out)*26;ball(x,cx+r+4+q*.5,cy-8-q,5,'#0b9a6b');ball(x,cx+r+4+q*.5,cy+8+q,5,'#0b9a6b');x.globalAlpha=1}});
+ const y=h-16;sub(x,22,y,'#0b9a6b');txt(x,'Substrat',38,y,14,'left');if(hk!='none'){if(hk=='comp')sub(x,130,y,'#b3262e');else{x.fillStyle='#b3262e';x.fillRect(120,y-6,12,12)}txt(x,'Hemmstoff',146,y,14,'left')}}
+function hPlot(dt,L){const{x,w,h}=L,l=46,b=h-38,t=24,W=w-l-16,X=s=>l+W*s/30,Y=v=>b-(b-t)*v/10;x.clearRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let g=0;g<=10;g+=5){x.strokeStyle='#e8dade';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(g));x.lineTo(l+W,Y(g));x.stroke();txt(x,g,l-8,Y(g),12,'right','#6a4c5a',400)}for(let s=0;s<=30;s+=5)txt(x,s,X(s),b+13,12,'center','#6a4c5a',400);
+ txt(x,'Reaktionsgeschwindigkeit (rel. Einheiten)',6,10,12,'left','#6a4c5a',400);txt(x,'Substratkonzentration (mmol/l)',l+W,h-9,12,'right','#6a4c5a',400);
+ for(const k in H){const s=Object.keys(pts[k]).map(Number).sort((a,b)=>a-b);if(!s.length)continue;x.globalAlpha=k==hk?1:.75;for(const i of s)ball(x,X(i),Y(H[k][2](i)),k==hk&&i==hs?7:4,H[k][1]);x.globalAlpha=1}}
+let hg=null;const hL=lab('hC',240,hDraw,'hP');hg=lab('hG',230,()=>hg&&hPlot(0,hg));hUI();
+$('hT').onclick=e=>{if(e.target.dataset.k){hk=e.target.dataset.k;hUI();hDraw(0,hL)}};$('hR').oninput=e=>{const n=+e.target.value;for(let i=Math.min(hs,n);i<=Math.max(hs,n);i++)pts[hk][i]=1;hs=n;hUI()};$('hX').onclick=()=>{pts={none:{},comp:{},allo:{}};hUI()};
+// ---------- Tipps
+$('tG').innerHTML=[['Station 1: Türsteher','Fragt bei jedem Teilchen zuerst: Geht es mit oder gegen das Gefälle?','Protonen fließen durch die ATP-Synthase mit ihrem Gefälle. Vesikeltransport braucht immer Energie.'],['Station 2: Kartoffelsalat','Wo schneidet eure Kurve die Nulllinie, und was bedeutet das für den Wassereinstrom?','Dort ist die Lösung isotonisch zum Zellsaft. Gesucht ist die Zahl hinter dem Komma.'],['Station 3: Punsch im Darm','Rechnet erst aus, wie viele Na⁺ insgesamt in die Zelle gelangen.','Jedes dieser Na⁺ muss wieder hinaus. Eine Pumpe schafft 3 Na⁺ pro ATP.'],['Station 4: Feierabend-Schalter','Lest bei genau 1,0 mmol/l die Kurven A und B ab.','Teilt den größeren Wert durch den kleineren.'],['Station 5: Plätzchen-Fließband','Sucht den Stoff, der sich anstaut, und den Stoff direkt dahinter, der fehlt.','Das defekte Enzym steht genau zwischen Stau und Lücke.'],['Station 6: Lakritz-Affäre','Wie hoch ist die maximale Geschwindigkeit ohne Hemmstoff, und was ist die Hälfte davon?','Geht bei der halben Maximalgeschwindigkeit waagerecht zur Kurve und dann senkrecht nach unten.']].map(([a,b,c])=>`<div><h3>${a}</h3><details><summary>Tipp 1</summary><p>${b}</p></details><details><summary>Tipp 2</summary><p>${c}</p></details></div>`).join('');
+// ---------- Tresor
+const hash=s=>{let a=7;for(const c of s)a=(a*131+c.charCodeAt(0)*17)%1000003;return a};
+$('tF').onsubmit=e=>{e.preventDefault();const v=$('code').value.replace(/\D/g,'');if(v.length<6){$('tM').textContent='Es fehlen noch Ziffern. Der Code hat sechs Stellen.';return}
+ if(hash(v)==131452){$('tM').textContent='Klick! Der Tresor ist offen. Pelles Zellen transportieren und regulieren wieder, der Schlitten hebt ab. Weiter geht es mit dem Abi-Check im Arbeitsheft.';$('tresor').classList.add('open')}else{$('tresor').classList.remove('open');$('tM').textContent='Klirr kichert: Das stimmt noch nicht. Vergleicht eure Ziffern mit einer anderen Gruppe und prüft die Station, bei der ihr verschieden seid.'}};
+requestAnimationFrame(tick);
+}</script></body></html>
